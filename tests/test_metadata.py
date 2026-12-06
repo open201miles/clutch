@@ -1,4 +1,4 @@
-"""Automated Metadata & Manifest Parity Test Suite for ellmos-ai/clutch."""
+"""Automated Metadata & Manifest Parity Test Suite for open201miles/clutch."""
 from pathlib import Path
 import re
 

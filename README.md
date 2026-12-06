@@ -8,13 +8,13 @@
 
 > Provider-neutral LLM orchestration engine and model router with auto-learning
 
-[![Version 0.6.3](https://img.shields.io/badge/Version-0.6.3-orange.svg)](https://github.com/ellmos-ai/clutch/releases)
-[![CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/ellmos-ai/clutch/actions)
-[![Pytest](https://img.shields.io/badge/Pytest-415%20passed-brightgreen.svg)](https://github.com/ellmos-ai/clutch)
+[![Version 0.6.3](https://img.shields.io/badge/Version-0.6.3-orange.svg)](https://github.com/open201miles/clutch/releases)
+[![CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/open201miles/clutch/actions)
+[![Pytest](https://img.shields.io/badge/Pytest-415%20passed-brightgreen.svg)](https://github.com/open201miles/clutch)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
-[![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows%20%7C%20macOS-blue.svg)](https://github.com/ellmos-ai/clutch)
+[![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows%20%7C%20macOS-blue.svg)](https://github.com/open201miles/clutch)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Providers](https://img.shields.io/badge/Providers-Anthropic%20%7C%20Gemini%20%7C%20OpenAI%20%7C%20Ollama%20%7C%20Kimi-purple.svg)](https://github.com/ellmos-ai/clutch)
+[![Providers](https://img.shields.io/badge/Providers-Anthropic%20%7C%20Gemini%20%7C%20OpenAI%20%7C%20Ollama%20%7C%20Kimi-purple.svg)](https://github.com/open201miles/clutch)
 [![Third-Party Licenses: Audited](https://img.shields.io/badge/Third--Party%20Licenses-Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Marketing Log: Active](https://img.shields.io/badge/Marketing--Log-Active-blue.svg)](MARKETING-LOG.txt)
 [![Security SLA: 48h](https://img.shields.io/badge/Security%20SLA-48h%20Response%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
@@ -338,7 +338,7 @@ sequenceDiagram
 ## 8. Installation & Requirements
 
 ```bash
-git clone https://github.com/ellmos-ai/clutch.git
+git clone https://github.com/open201miles/clutch.git
 cd clutch
 pip install -e .
 ```
@@ -631,14 +631,14 @@ Part of the [ellmos-ai](https://github.com/ellmos-ai) multi-agent infrastructure
 
 | Tool | Organization | Description |
 |------|--------------|-------------|
-| [coma](https://github.com/ellmos-ai/coma) | ellmos-ai | Single-binary multi-agent orchestrator & execution coordinator |
+| [coma](https://github.com/open201miles/coma) | ellmos-ai | Single-binary multi-agent orchestrator & execution coordinator |
 | [swarm-ai](https://github.com/ellmos-ai/swarm-ai) | ellmos-ai | Swarm intelligence and autonomous agent consensus engine |
-| [system-explorer](https://github.com/ellmos-ai/system-explorer) | ellmos-ai | Local system discovery and hardware resource monitor |
-| [policy-registry](https://github.com/ellmos-ai/policy-registry) | ellmos-ai | Unified agent permission and policy management engine |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | ellmos-ai | Multi-agent state synchronization via SQLite WAL journals |
-| [workflowhooker](https://github.com/ellmos-ai/workflowhooker) | ellmos-ai | Event hooks and agent workflow automation triggers |
-| [memoryhooker](https://github.com/ellmos-ai/memoryhooker) | ellmos-ai | Transparent SQLite/FTS5 working memory capture for agents |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | ellmos-ai | Composed operational sidecar stack for autonomous agents |
+| [system-explorer](https://github.com/open201miles/system-explorer) | ellmos-ai | Local system discovery and hardware resource monitor |
+| [policy-registry](https://github.com/open201miles/policy-registry) | ellmos-ai | Unified agent permission and policy management engine |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | ellmos-ai | Multi-agent state synchronization via SQLite WAL journals |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | ellmos-ai | Event hooks and agent workflow automation triggers |
+| [memoryhooker](https://github.com/open201miles/memoryhooker) | ellmos-ai | Transparent SQLite/FTS5 working memory capture for agents |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | ellmos-ai | Composed operational sidecar stack for autonomous agents |
 | [convergence-reconciler](https://github.com/ellmos-ai/convergence-reconciler) | ellmos-ai | Cross-model convergence validation & consensus engine |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | dev-bricks | Developer control plane, repository dashboard & environment manager |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | dev-bricks | Polyglot code snippet manager & developer workbench |

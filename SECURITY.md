@@ -14,7 +14,7 @@
 Wenn Sie eine Sicherheitslücke in **clutch** finden, melden Sie diese bitte verantwortungsvoll:
 
 1. **Kein öffentliches Issue eröffnen**
-2. **GitHub Private Vulnerability Reporting verwenden** ([Security Advisories](https://github.com/ellmos-ai/clutch/security/advisories/new))
+2. **GitHub Private Vulnerability Reporting verwenden** ([Security Advisories](https://github.com/open201miles/clutch/security/advisories/new))
 3. Beschreibung, Reproduktionsschritte und potenzielle Auswirkungen angeben
 
 ### So melden Sie ein Problem
@@ -70,7 +70,7 @@ Falls Private Vulnerability Reporting im Repository noch nicht aktiviert ist, ko
 If you discover a security vulnerability in **clutch**, please report it responsibly:
 
 1. **Do not open a public issue**
-2. **Use GitHub Private Vulnerability Reporting** ([Security Advisories](https://github.com/ellmos-ai/clutch/security/advisories/new))
+2. **Use GitHub Private Vulnerability Reporting** ([Security Advisories](https://github.com/open201miles/clutch/security/advisories/new))
 3. Include a detailed description, reproduction steps, and potential impact
 
 ### How to Report

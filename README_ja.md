@@ -91,7 +91,7 @@
 ## インストール
 
 ```bash
-git clone https://github.com/ellmos-ai/clutch.git
+git clone https://github.com/open201miles/clutch.git
 cd clutch
 pip install -e .
 ```
