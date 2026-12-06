@@ -111,6 +111,7 @@ def test_fahrer_verbucht_tokens_und_kosten():
                 output_tokens=500,
                 model_id=config.model_id,
                 provider=config.provider,
+                usage_status="observed",
             )
 
         erg = fahrer.fahren("Implementiere ein neues Feature", handler=handler)
