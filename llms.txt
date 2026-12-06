@@ -28,14 +28,14 @@ Execution patterns: single (one task), convoy (chain), team (parallel workers), 
 
 ## Docs
 
-- [README](https://github.com/ellmos-ai/clutch/blob/master/README.md): Overview, architecture, road types, installation, quickstart
-- [README_de](https://github.com/ellmos-ai/clutch/blob/master/README_de.md): Deutsche Dokumentation
-- [GLOSSARY](https://github.com/ellmos-ai/clutch/blob/master/GLOSSARY.md): German automotive code terms mapped to English
-- [CHANGELOG](https://github.com/ellmos-ai/clutch/blob/master/CHANGELOG.md): Release notes and version history
-- [SECURITY](https://github.com/ellmos-ai/clutch/blob/master/SECURITY.md): Security policy, response SLAs, and vulnerability reporting
-- [THIRD_PARTY_LICENSES](https://github.com/ellmos-ai/clutch/blob/master/THIRD_PARTY_LICENSES.md): SPDX inventory, zero-copyleft guarantee, RunAsInvoker affirmation
-- [MARKETING_LOG](https://github.com/ellmos-ai/clutch/blob/master/MARKETING-LOG.txt): Historical discoverability, marketing, and design audit trail
-- [LICENSE](https://github.com/ellmos-ai/clutch/blob/master/LICENSE): MIT license text
+- [README](https://github.com/open201miles/clutch/blob/master/README.md): Overview, architecture, road types, installation, quickstart
+- [README_de](https://github.com/open201miles/clutch/blob/master/README_de.md): Deutsche Dokumentation
+- [GLOSSARY](https://github.com/open201miles/clutch/blob/master/GLOSSARY.md): German automotive code terms mapped to English
+- [CHANGELOG](https://github.com/open201miles/clutch/blob/master/CHANGELOG.md): Release notes and version history
+- [SECURITY](https://github.com/open201miles/clutch/blob/master/SECURITY.md): Security policy, response SLAs, and vulnerability reporting
+- [THIRD_PARTY_LICENSES](https://github.com/open201miles/clutch/blob/master/THIRD_PARTY_LICENSES.md): SPDX inventory, zero-copyleft guarantee, RunAsInvoker affirmation
+- [MARKETING_LOG](https://github.com/open201miles/clutch/blob/master/MARKETING-LOG.txt): Historical discoverability, marketing, and design audit trail
+- [LICENSE](https://github.com/open201miles/clutch/blob/master/LICENSE): MIT license text
 
 ## Audience
 
@@ -66,15 +66,15 @@ Execution patterns: single (one task), convoy (chain), team (parallel workers), 
 
 ## ellmos family (related projects)
 
-- [USMC](https://github.com/ellmos-ai/usmc): Shared memory primitive (Tier 1)
+- [USMC](https://github.com/open201miles/usmc): Shared memory primitive (Tier 1)
 - [Rinnsal](https://github.com/ellmos-ai/rinnsal): Lightweight agent infrastructure (Tier 2)
 - [BACH](https://github.com/ellmos-ai/bach): Full text-based OS for LLMs (Tier 3)
-- [Gardener](https://github.com/ellmos-ai/gardener): Database-based OS counterpart
-- [MarbleRun / llmauto](https://github.com/ellmos-ai/MarbleRun): Chain-execution framework
-- [Skills](https://github.com/ellmos-ai/skills): Portable skill library
-- [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack): Composed operational sidecar stack
+- [Gardener](https://github.com/open201miles/gardener): Database-based OS counterpart
+- [MarbleRun / llmauto](https://github.com/open201miles/marblerun): Chain-execution framework
+- [Skills](https://github.com/open201miles/skills): Portable skill library
+- [agent-ops-stack](https://github.com/open201miles/agent-ops-stack): Composed operational sidecar stack
 - [convergence-reconciler](https://github.com/ellmos-ai/convergence-reconciler): Cross-model convergence validation
 
 ## Optional
 
-- [GitHub Issues](https://github.com/ellmos-ai/clutch/issues): Bug reports and feature requests
+- [GitHub Issues](https://github.com/open201miles/clutch/issues): Bug reports and feature requests

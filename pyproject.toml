@@ -49,17 +49,17 @@ web = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ellmos-ai/clutch"
-Documentation = "https://github.com/ellmos-ai/clutch#readme"
-Repository = "https://github.com/ellmos-ai/clutch"
-Issues = "https://github.com/ellmos-ai/clutch/issues"
-Changelog = "https://github.com/ellmos-ai/clutch/blob/master/CHANGELOG.md"
-Security = "https://github.com/ellmos-ai/clutch/blob/master/SECURITY.md"
+Homepage = "https://github.com/open201miles/clutch"
+Documentation = "https://github.com/open201miles/clutch#readme"
+Repository = "https://github.com/open201miles/clutch"
+Issues = "https://github.com/open201miles/clutch/issues"
+Changelog = "https://github.com/open201miles/clutch/blob/master/CHANGELOG.md"
+Security = "https://github.com/open201miles/clutch/blob/master/SECURITY.md"
 "Parent Organization" = "https://github.com/ellmos-ai"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
-"Third-Party Licenses" = "https://github.com/ellmos-ai/clutch/blob/master/THIRD_PARTY_LICENSES.md"
-"Marketing Log" = "https://github.com/ellmos-ai/clutch/blob/master/MARKETING-LOG.txt"
-"LLM Ready" = "https://github.com/ellmos-ai/clutch/blob/master/llms.txt"
+"Third-Party Licenses" = "https://github.com/open201miles/clutch/blob/master/THIRD_PARTY_LICENSES.md"
+"Marketing Log" = "https://github.com/open201miles/clutch/blob/master/MARKETING-LOG.txt"
+"LLM Ready" = "https://github.com/open201miles/clutch/blob/master/llms.txt"
 
 [project.scripts]
 clutch = "clutch.cli:main"

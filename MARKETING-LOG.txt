@@ -4,7 +4,7 @@ MARKETING & DISCOVERABILITY LOG: clutch
 Date: 2026-09-08
 Path: Pfad B (Marketing & Design / Discoverability)
 Version: 0.6.1
-Repository: ellmos-ai/clutch
+Repository: open201miles/clutch
 Organization: ellmos-ai
 Umbrella Collective: open-bricks
 
@@ -79,14 +79,14 @@ This Pfad B upgrade brings clutch to the gold-standard discoverability posture:
 4. CROSS-LINKING & ECOSYSTEM INTEGRATION
 --------------------------------------------------------------------------------
 - Sibling Repositories Linked:
-  * ellmos-ai/coma
+  * open201miles/coma
   * ellmos-ai/swarm-ai
-  * ellmos-ai/system-explorer
-  * ellmos-ai/policy-registry
-  * ellmos-ai/sqlite-transit-sync
-  * ellmos-ai/workflowhooker
-  * ellmos-ai/memoryhooker
-  * ellmos-ai/agent-ops-stack
+  * open201miles/system-explorer
+  * open201miles/policy-registry
+  * open201miles/sqlite-transit-sync
+  * open201miles/workflowhooker
+  * open201miles/memoryhooker
+  * open201miles/agent-ops-stack
   * ellmos-ai/convergence-reconciler
   * dev-bricks/DevCenter
   * dev-bricks/CodeBox
@@ -108,7 +108,7 @@ PFAD A (HYGIENE & METADATA CONTRACTS) LOG: clutch
 Date: 2026-09-13
 Path: Pfad A (Repository Hygiene & Standardization)
 Version: 0.6.3
-Repository: ellmos-ai/clutch
+Repository: open201miles/clutch
 Organization: ellmos-ai
 Umbrella Collective: open-bricks
 
@@ -134,7 +134,7 @@ MARKETING & DISCOVERABILITY LOG: clutch
 Date: 2026-09-16
 Path: Pfad B (Marketing & Design / Discoverability)
 Version: 0.6.3
-Repository: ellmos-ai/clutch
+Repository: open201miles/clutch
 Organization: ellmos-ai
 Umbrella Collective: open-bricks
 

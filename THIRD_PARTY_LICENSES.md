@@ -3,7 +3,7 @@
 **Project:** `clutch` (`clutch-router`)  
 **License:** [MIT License](LICENSE)  
 **Audit Date:** 2026-09-16  
-**Repository:** [ellmos-ai/clutch](https://github.com/ellmos-ai/clutch)  
+**Repository:** [open201miles/clutch](https://github.com/open201miles/clutch)  
 **Umbrella Collective:** [open-bricks](https://github.com/open-bricks)  
 
 ---

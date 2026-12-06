@@ -1,7 +1,7 @@
 # TODO - clutch
 
 Public-readiness was completed before the repository was published as
-`ellmos-ai/clutch`. This file now tracks follow-up work for a public,
+`open201miles/clutch`. This file now tracks follow-up work for a public,
 provider-neutral LLM orchestration library.
 
 ## Review 2026-07-04 (Modul-Review-Loop, Subagent-Review — alle 4 Funde gefixt)
@@ -440,7 +440,7 @@ Einschränkung, **niedrig** = Hygiene/Konsistenz.
 
 - [x] Removed BACH-internal public-readiness blockers before publication.
 - [x] Kept German identifiers as intentional domain language.
-- [x] Published public repository under `ellmos-ai/clutch`.
+- [x] Published public repository under `open201miles/clutch`.
 - [x] Added `llms.txt` for LLM crawler discovery.
 - [x] Added `GLOSSARY.md` for contributor orientation.
 
