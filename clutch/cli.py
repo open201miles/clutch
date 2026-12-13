@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 from typing import Optional
 
+from clutch import __version__
 from clutch.i18n import t, set_lang, LANGS
 
 
@@ -31,7 +32,8 @@ from clutch.i18n import t, set_lang, LANGS
 
 def _config_pfad() -> Path:
     """Gibt den Pfad zur CLI-Konfigurationsdatei zurück."""
-    config_dir = Path.home() / ".clutch"
+    from clutch.user_overrides import clutch_home
+    config_dir = clutch_home()
     config_dir.mkdir(parents=True, exist_ok=True)
     return config_dir / "cli_config.json"
 
@@ -79,7 +81,14 @@ def _cmd_route(args: argparse.Namespace) -> int:
         profil = fahrer.strecke_analysieren(prompt)
         scorer = get_scorer()
         score_ergebnis = scorer.bewerte(prompt)
-        config = fahrer.kuppeln(profil, zweck=score_ergebnis.zweck)
+        zweck = args.zweck or score_ergebnis.zweck
+        config = fahrer.kuppeln(
+            profil,
+            zweck=zweck,
+            effort_override=args.effort,
+            ausschluss=args.exclude,
+            praeferenz=args.prefer,
+        )
 
         ergebnis = {
             "gang": config.gang.name,
@@ -87,10 +96,11 @@ def _cmd_route(args: argparse.Namespace) -> int:
             "gas": round(config.gas.wert, 3),
             "effort": config.effort,
             "muster": config.muster,
-            "zweck": score_ergebnis.zweck,
+            "zweck": zweck,
             "score": score_ergebnis.score,
             "gang_stufe": config.gang.gang,
             "grund": config.entscheidungs_grund,
+            "alternativen": config.alternativen,
         }
 
         if args.json:
@@ -100,11 +110,12 @@ def _cmd_route(args: argparse.Namespace) -> int:
             print(f"  {t('route.gang'):<9} {ergebnis['gang']} (G{ergebnis['gang_stufe']})")
             print(f"  {t('route.provider'):<9} {ergebnis['provider']}")
             print(f"  {t('route.gas'):<9} {ergebnis['gas']:.0%}")
-            print(f"  {'Effort':<9} {ergebnis['effort'] or '-'}")
+            print(f"  {t('route.effort'):<9} {ergebnis['effort'] or '-'}")
             print(f"  {t('route.muster'):<9} {ergebnis['muster']}")
             print(f"  {t('route.zweck'):<9} {ergebnis['zweck']}")
             print(f"  {t('route.score'):<9} {ergebnis['score']}/100")
             print(f"  {t('route.grund'):<9} {ergebnis['grund']}")
+            print(f"  {'Alternativen':<9} {', '.join(ergebnis['alternativen']) or '-'}")
 
         return 0
 
@@ -117,11 +128,57 @@ def _cmd_models(args: argparse.Namespace) -> int:
     """Alle Gänge aus dem Getriebe listen."""
     try:
         from clutch.getriebe import Getriebe
+        from clutch.user_overrides import setze_modell_aktiv
         from pathlib import Path as _Path
         import clutch as _clutch_pkg
         config_dir = _Path(_clutch_pkg.__file__).parent / "config"
         getriebe = Getriebe(config_dir=config_dir)
-        gaenge = getriebe.alle_gaenge()
+        if args.action:
+            if not args.name:
+                raise ValueError(f"clutch models {args.action} benoetigt einen Modellnamen")
+            aktiv = args.action == "enable"
+            canonical = getriebe.resolve_name(args.name)
+            data = setze_modell_aktiv(canonical, aktiv=aktiv)
+            result = {
+                "model": canonical,
+                "enabled": aktiv,
+                "disabled_models": data["disabled_models"],
+            }
+            if args.json:
+                _drucke_json(result)
+            else:
+                print(f"{canonical}: {'enabled' if aktiv else 'disabled'}")
+            return 0
+        # Discovery ist on-demand und nicht persistent: statische Katalogdaten
+        # bleiben die Quelle der Wahrheit, neue Ollama-Gänge gelten für diesen
+        # Aufruf und die Web-Anfrage. Ein kurzer Timeout hält die CLI offline
+        # gut benutzbar, während Remote-Endpunkte weiterhin unterstützt werden.
+        from clutch.discovery import ModellDiscovery, konfigurierte_ollama_hosts
+        import os as _os
+        try:
+            discovery_timeout = float(_os.environ.get("CLUTCH_DISCOVERY_TIMEOUT", "1.0"))
+        except ValueError:
+            discovery_timeout = 1.0
+        discovery_timeout = min(max(discovery_timeout, 0.1), 30.0)
+        if not getattr(args, "no_discovery", False):
+            ModellDiscovery().entdecke_und_registriere(
+                getriebe,
+                ollama_hosts=konfigurierte_ollama_hosts(),
+                ollama_timeout=discovery_timeout,
+            )
+        gaenge = getriebe.alle_gaenge(einschliesslich_deaktiviert=True)
+        status_map: dict[str, dict] = {}
+        if args.status:
+            from clutch.bordcomputer import Bordcomputer
+            from clutch.fahrtenbuch import Fahrtenbuch
+            from clutch.user_overrides import clutch_home
+            db_path = Path(args.db) if args.db else clutch_home() / "clutch.db"
+            buch = Fahrtenbuch(db_path=db_path)
+            status = Bordcomputer(
+                buch,
+                model_provider={gang.name: gang.provider for gang in gaenge},
+            ).pruefe()
+            status_map = status.verfuegbarkeit
 
         if args.json:
             liste = [
@@ -133,6 +190,35 @@ def _cmd_models(args: argparse.Namespace) -> int:
                     "kosten_input_1k_usd": g.kosten_input_1k,
                     "kosten_output_1k_usd": g.kosten_output_1k,
                     "staerken": g.staerken,
+                    "model_id": g.model_id,
+                    "endpoint": g.endpoint,
+                    "catalog_source": g.catalog_source,
+                    "catalog_checked_at": g.catalog_checked_at,
+                    "lifecycle": g.lifecycle,
+                    "execution_availability": g.availability,
+                    "runners": g.runners,
+                    "quantization": g.quantization,
+                    "efforts": g.efforts,
+                    "reasoning_modes": g.reasoning_modes,
+                    "pricing": g.pricing.to_dict() if g.pricing else None,
+                    "pricing_stale": g.pricing.is_stale() if g.pricing else None,
+                    "enabled": not getriebe.ist_deaktiviert(g.name),
+                    **(
+                        {
+                            "availability": (
+                                "disabled" if getriebe.ist_deaktiviert(g.name)
+                                else status_map.get(g.name, {}).get("state", "available")
+                            ),
+                            "blocked_until": status_map.get(g.name, {}).get("until"),
+                            "resets_at": status_map.get(g.name, {}).get("resets_at"),
+                            "availability_reason": (
+                                "user_overrides.disabled_models"
+                                if getriebe.ist_deaktiviert(g.name)
+                                else status_map.get(g.name, {}).get("reason")
+                            ),
+                        }
+                        if args.status else {}
+                    ),
                 }
                 for g in gaenge
             ]
@@ -144,12 +230,24 @@ def _cmd_models(args: argparse.Namespace) -> int:
             h_leist = t("models.header_leistung")
             h_in = t("models.header_kosten_in")
             h_out = t("models.header_kosten_out")
-            print(f"{h_name:<25} {h_prov:<15} {h_stufe:>5}  {h_leist:<10}  {h_in:>8}  {h_out:>9}")
-            print("-" * 80)
+            status_header = "  STATUS" if args.status else ""
+            print(f"{h_name:<25} {h_prov:<15} {h_stufe:>5}  {h_leist:<10}  {h_in:>8}  {h_out:>9}{status_header}")
+            print("-" * (100 if args.status else 80))
             for g in gaenge:
+                status_text = ""
+                if args.status:
+                    detail = status_map.get(g.name, {})
+                    state = "disabled" if getriebe.ist_deaktiviert(g.name) else detail.get("state", "available")
+                    until = detail.get("until")
+                    reason = "user override" if getriebe.ist_deaktiviert(g.name) else detail.get("reason")
+                    status_text = f"  {state}"
+                    if until is not None:
+                        status_text += f" until={until}"
+                    if reason:
+                        status_text += f" ({reason})"
                 print(
                     f"{g.name:<25} {g.provider:<15} {'G' + str(g.gang):>5}  "
-                    f"{g.leistung:<10}  {g.kosten_input_1k:>8.4f}  {g.kosten_output_1k:>9.4f}"
+                    f"{g.leistung:<10}  {g.kosten_input_1k:>8.4f}  {g.kosten_output_1k:>9.4f}{status_text}"
                 )
 
         return 0
@@ -159,9 +257,62 @@ def _cmd_models(args: argparse.Namespace) -> int:
         return 1
 
 
+def _cmd_resolve(args: argparse.Namespace) -> int:
+    """Öffentlichen Execution-Selektor rein lesend auflösen."""
+    try:
+        from clutch.execution import resolve_execution_selector
+
+        result = resolve_execution_selector(args.selector, runner=args.runner)
+        if args.json:
+            _drucke_json(result)
+        else:
+            status = "resolved" if result["resolved"] else "unresolved"
+            print(f"{status}: {result['canonical_selector'] or result['normalized_selector']}")
+            print(f"fingerprint: {result['registry_fingerprint']}")
+            print(f"claimable: {str(result['claimable']).lower()}")
+            if result["reason"]:
+                print(f"reason: {result['reason']}")
+        if not result["resolved"]:
+            return 3
+        if args.require_claimable and not result["claimable"]:
+            return 4
+        return 0
+    except Exception as exc:
+        print(f"Resolver-Fehler: {type(exc).__name__}", file=sys.stderr)
+        return 1
+
+
 def _cmd_config(args: argparse.Namespace) -> int:
     """Einstellungen lesen oder setzen."""
     try:
+        if args.key == "prefer":
+            from clutch.getriebe import Getriebe
+            from clutch.user_overrides import lade_user_overrides, setze_praeferenz
+            getriebe = Getriebe()
+            if args.value is None:
+                overrides = lade_user_overrides()
+                result = {
+                    "preferred_models": overrides["preferred_models"],
+                    "preferred_providers": overrides["preferred_providers"],
+                }
+            else:
+                kind, matches = getriebe.passende_praeferenz(args.value)
+                is_provider = kind == "provider"
+                value = args.value if is_provider else (matches[0].name if matches else getriebe.resolve_name(args.value))
+                overrides = setze_praeferenz(value, provider=is_provider)
+                result = {
+                    "preferred": value,
+                    "kind": "provider" if is_provider else "model",
+                    "preferred_models": overrides["preferred_models"],
+                    "preferred_providers": overrides["preferred_providers"],
+                    "gespeichert": True,
+                }
+            if args.json:
+                _drucke_json(result)
+            else:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+
         daten = _lade_config()
 
         if args.value is None:
@@ -221,7 +372,7 @@ def _cmd_stats(args: argparse.Namespace) -> int:
 
             print()
             print(t("stats.tankuhr") + ":")
-            print(f"  {t('stats.zone'):<20} {tank.get('zone', 'unbekannt')}")
+            print(f"  {t('stats.zone'):<20} {tank.get('zone', t('stats.unknown'))}")
             kosten = tank.get("kosten_heute_usd", 0.0)
             print(f"  {t('stats.kosten_heute'):<20} ${kosten:.4f} USD")
             verbrauch = tank.get("verbrauch_pct", 0.0)
@@ -242,6 +393,50 @@ def _cmd_stats(args: argparse.Namespace) -> int:
 
     except Exception as e:
         print(t("error.stats", e=e), file=sys.stderr)
+        return 1
+
+
+def _cmd_cost(args: argparse.Namespace) -> int:
+    """Deterministischer Kostenrechner aus derselben SSOT wie Laufzeit/Stats."""
+    try:
+        from clutch.getriebe import Getriebe
+        from clutch.pricing import UsageRecord, cost_for_gang
+
+        getriebe = Getriebe()
+        gang = getriebe.gang(args.model)
+        if gang is None:
+            gang = next((g for g in getriebe.alle_gaenge() if g.model_id == args.model), None)
+        if gang is None:
+            raise ValueError(f"unbekanntes Modell: {args.model}")
+        if gang.pricing is None:
+            raise ValueError(f"Modell hat keinen versionierten Tarif: {args.model}")
+
+        unknown = args.data_status == "unknown"
+        usage = UsageRecord(
+            input_tokens=None if unknown else args.input_tokens,
+            cached_input_tokens=None if unknown else args.cached_input_tokens,
+            cache_write_tokens=None if unknown else args.cache_write_tokens,
+            output_tokens=None if unknown else args.output_tokens,
+            reasoning_tokens=None if unknown else args.reasoning_tokens,
+            tool_fees_usd=args.tool_fees_usd,
+            service_tier=args.service_tier,
+            data_status=args.data_status,
+        )
+        ergebnis = cost_for_gang(gang, usage).to_dict()
+        ergebnis.update({"model_id": gang.model_id, "gang": gang.name})
+        if args.json:
+            _drucke_json(ergebnis)
+        elif not ergebnis["known"]:
+            print(f"{gang.model_id}: Usage unbekannt/ungemessen; keine Kostenschätzung")
+        else:
+            print(f"{gang.model_id}: ${ergebnis['total_usd']:.8f} USD ({args.data_status})")
+            print(
+                f"Tarif {ergebnis['pricing_version']} · geprüft {ergebnis['pricing_checked_at']} · "
+                f"stale={ergebnis['pricing_stale']}"
+            )
+        return 0
+    except Exception as e:
+        print(f"Kostenberechnung fehlgeschlagen: {e}", file=sys.stderr)
         return 1
 
 
@@ -294,6 +489,10 @@ def _one_shot(prompt: str, db_path: Optional[str], als_json: bool) -> int:
                 "provider": ergebnis.config.provider if ergebnis.config else None,
                 "latenz_sekunden": round(ergebnis.latenz_sekunden, 3),
                 "total_tokens": ergebnis.total_tokens,
+                "cost_usd": ergebnis.cost_usd,
+                "usage_status": ergebnis.usage_status,
+                "requested_effort": ergebnis.requested_effort,
+                "effective_effort": ergebnis.effective_effort,
                 "warnungen": ergebnis.warnungen,
             })
         else:
@@ -432,7 +631,9 @@ def _cmd_chat(args: argparse.Namespace) -> int:
 # Argparse-Setup
 # ---------------------------------------------------------------------------
 
-_SUBCOMMANDS = {"route", "models", "config", "stats", "run", "chat", "serve", "keys"}
+_SUBCOMMANDS = {
+    "route", "models", "resolve", "cost", "config", "stats", "run", "chat", "serve", "keys"
+}
 
 
 def _build_subparser(subparsers: argparse._SubParsersAction) -> None:  # noqa: SLF001
@@ -446,6 +647,10 @@ def _build_subparser(subparsers: argparse._SubParsersAction) -> None:  # noqa: S
     p_route.add_argument("prompt", help="Der Prompt")
     p_route.add_argument("--json", action="store_true", help="JSON-Ausgabe")
     p_route.add_argument("--db", metavar="PFAD", default=None)
+    p_route.add_argument("--prefer", action="extend", nargs="+", default=[], metavar="GANG|PROVIDER")
+    p_route.add_argument("--exclude", "--skip", action="extend", nargs="+", default=[], metavar="GANG")
+    p_route.add_argument("--zweck", default=None, metavar="ZWECK")
+    p_route.add_argument("--effort", choices=["none", "low", "medium", "high", "xhigh", "max", "max-delegate"])
 
     # --- models ---
     p_models = subparsers.add_parser(
@@ -453,7 +658,56 @@ def _build_subparser(subparsers: argparse._SubParsersAction) -> None:  # noqa: S
         help="Alle Gänge (Modelle) listen",
     )
     p_models.add_argument("--json", action="store_true", help="JSON-Ausgabe")
+    p_models.add_argument("action", nargs="?", choices=["disable", "enable"])
+    p_models.add_argument("name", nargs="?", default=None)
+    p_models.add_argument("--status", action="store_true", help="Verfuegbarkeit und Sperrgrund anzeigen")
+    p_models.add_argument(
+        "--no-discovery",
+        action="store_true",
+        help="Ollama-Discovery für diesen Aufruf deaktivieren",
+    )
     p_models.add_argument("--db", metavar="PFAD", default=None)
+
+    # --- resolve ---
+    p_resolve = subparsers.add_parser(
+        "resolve",
+        help="Runner-, Self-, Familien- oder exakten Modellselektor auflösen",
+    )
+    p_resolve.add_argument("selector", help="Selektor, z. B. gpt, self oder gpt5")
+    p_resolve.add_argument("--runner", default=None, help="Optionaler Runner-Kontext")
+    p_resolve.add_argument(
+        "--require-claimable",
+        action="store_true",
+        help="Exit 4, wenn der Selektor bekannt, aber nicht claimbar ist",
+    )
+    p_resolve.add_argument("--json", action="store_true", help="JSON-Ausgabe")
+    p_resolve.add_argument("--db", metavar="PFAD", default=None)
+
+    # --- cost ---
+    p_cost = subparsers.add_parser(
+        "cost",
+        help="Kosten aus versioniertem Tarif und Token-Usage berechnen",
+    )
+    p_cost.add_argument("--model", required=True, help="Gangname oder API-Modell-ID")
+    p_cost.add_argument("--input", dest="input_tokens", type=int, default=0)
+    p_cost.add_argument("--cached-input", dest="cached_input_tokens", type=int, default=0)
+    p_cost.add_argument("--cache-write", dest="cache_write_tokens", type=int, default=0)
+    p_cost.add_argument("--output", dest="output_tokens", type=int, default=0)
+    p_cost.add_argument("--reasoning", dest="reasoning_tokens", type=int, default=0)
+    p_cost.add_argument("--tool-fees-usd", type=float, default=0.0)
+    p_cost.add_argument(
+        "--service-tier",
+        choices=["default", "standard", "auto", "fast", "priority"],
+        default="default",
+    )
+    p_cost.add_argument(
+        "--data-status",
+        choices=["assumed", "observed", "unknown"],
+        default="assumed",
+        help="CLI-Eingaben sind standardmäßig Annahmen",
+    )
+    p_cost.add_argument("--json", action="store_true", help="JSON-Ausgabe")
+    p_cost.add_argument("--db", metavar="PFAD", default=None)
 
     # --- config ---
     p_config = subparsers.add_parser(
@@ -532,6 +786,21 @@ def _build_subparser(subparsers: argparse._SubParsersAction) -> None:  # noqa: S
     p_keys.add_argument("--json", action="store_true", help="JSON-Ausgabe")
     p_keys.add_argument("--db", metavar="PFAD", default=None)
 
+    # Das globale --lang darf aus ergonomischen Gründen auch hinter dem
+    # Subcommand stehen (z.B. `clutch models --lang de`). SUPPRESS verhindert,
+    # dass ein fehlender Subcommand-Wert einen vorher gesetzten globalen Wert
+    # überschreibt.
+    for subparser in (
+        p_route, p_models, p_resolve, p_cost, p_config, p_stats, p_run, p_chat, p_serve, p_keys
+    ):
+        subparser.add_argument(
+            "--lang",
+            metavar="CODE",
+            choices=LANGS,
+            default=argparse.SUPPRESS,
+            help=f"Ausgabesprache ({', '.join(LANGS)})",
+        )
+
 
 def _build_top_parser() -> argparse.ArgumentParser:
     """Parser für direkte Aufrufe (Hilfe + globale Flags)."""
@@ -544,6 +813,8 @@ def _build_top_parser() -> argparse.ArgumentParser:
             "Beispiele:\n"
             "  clutch route \"Fix den Bug in auth.py\"\n"
             "  clutch models --json\n"
+            "  clutch resolve gpt5 --json\n"
+            "  clutch cost --model gpt-5.6-terra --input 100000 --output 10000 --json\n"
             "  clutch run \"Erkläre Quantenmechanik\"\n"
             "  clutch \"Erkläre Quantenmechanik\"\n"
             "  clutch stats\n"
@@ -551,6 +822,12 @@ def _build_top_parser() -> argparse.ArgumentParser:
             "  clutch config default_provider anthropic\n"
             "  clutch chat\n"
         ),
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+        help="Programmversion anzeigen",
     )
     parser.add_argument("--db", metavar="PFAD", default=None,
                         help="Pfad zur clutch.db (Standard: ~/.clutch/clutch.db)")
@@ -576,6 +853,13 @@ def main(argv: list[str] | None = None) -> int:
     """Entry-Point. Gibt Exit-Code zurück (0 = Erfolg)."""
     if argv is None:
         argv = sys.argv[1:]
+
+    # Bereits vor argparse setzen, damit auch `--lang de --help` und die
+    # Parser-Hilfetexte in der gewünschten Sprache erscheinen.
+    for _i, _tok in enumerate(argv[:-1]):
+        if _tok == "--lang":
+            set_lang(argv[_i + 1])
+            break
 
     # Wenn das erste nicht-Flag-Argument ein bekannter Subcommand ist,
     # normal parsen. Sonst: als positionales Prompt behandeln.
@@ -645,6 +929,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_route(args)
     elif sub == "models":
         return _cmd_models(args)
+    elif sub == "resolve":
+        return _cmd_resolve(args)
+    elif sub == "cost":
+        return _cmd_cost(args)
     elif sub == "config":
         return _cmd_config(args)
     elif sub == "stats":

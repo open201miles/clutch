@@ -13,7 +13,6 @@ from clutch.kupplung import Kupplung, FahrtConfig
 from clutch.fahrtenbuch import Fahrtenbuch, FahrtEintrag
 from clutch.bordcomputer import Bordcomputer
 from clutch.tankuhr import Tankuhr
-from clutch.tacho import Tacho
 from clutch.fahrer import Fahrer
 from clutch.patterns.kolonne import Kolonne, KolonnenSchritt
 from clutch.patterns.team import TeamFahrt, TeamMitglied
@@ -177,7 +176,7 @@ def test_fahrtenbuch():
 def test_bordcomputer():
     with tempfile.TemporaryDirectory() as tmpdir:
         buch = Fahrtenbuch(db_path=Path(tmpdir) / "test.db")
-        bc = Bordcomputer(buch)
+        bc = Bordcomputer(buch, availability_path=Path(tmpdir) / "availability.json")
 
         # Gesund
         status = bc.pruefe(budget_verbraucht_pct=10)
@@ -209,7 +208,7 @@ def test_circuit_breaker_consecutive_failures():
     """3 Fehler in Folge oeffnen den Breaker auch unter dem Stundenlimit (5)."""
     with tempfile.TemporaryDirectory() as tmpdir:
         buch = Fahrtenbuch(db_path=Path(tmpdir) / "test.db")
-        bc = Bordcomputer(buch)
+        bc = Bordcomputer(buch, availability_path=Path(tmpdir) / "availability.json")
         assert bc.max_fehler_serie == 3
 
         for i in range(3):
@@ -300,9 +299,15 @@ def test_schwarm():
     print("[OK] Schwarm")
 
 
-def test_fahrer_integration():
+def test_fahrer_integration(tmp_path, monkeypatch):
     """Integration: Kompletter Durchlauf."""
-    fahrer = Fahrer()
+    fahrer = Fahrer(
+        db_path=tmp_path / "clutch.db",
+        overrides_path=tmp_path / "user_overrides.json",
+        availability_path=tmp_path / "availability.json",
+        token_budget_path=tmp_path / "token_budget.json",
+        sparmodus_path=tmp_path / "sparmodus_status.json",
+    )
 
     def mock_handler(config: FahrtConfig, task: str):
         return f"Erledigt mit {config.gang.name} (G{config.gang.gang}) / Gas {config.gas.wert:.0%}"
@@ -320,14 +325,24 @@ def test_fahrer_integration():
     assert ergebnis2.erfolg
     assert ergebnis2.config.gang.gang >= 3, "Architektur braucht hohen Gang"
 
+    # Ein generischer Handler darf eine nicht-leere String-Ausgabe eines agy-
+    # Gangs nicht als erfolgreiche CLI-Ausführung ohne Ausgabe fehlklassifizieren.
+    agy_gang = fahrer.getriebe.gang("agy-gemini-3.5-flash")
+    assert agy_gang is not None
+    agy_config = FahrtConfig(agy_gang, GasBremse().stellung(0.5), "einzelfahrt")
+    monkeypatch.setattr(fahrer, "kuppeln", lambda *args, **kwargs: agy_config)
+    ergebnis3 = fahrer.fahren("Simulierter agy-Aufruf", handler=lambda *_: "Simulierte Ausgabe")
+    assert ergebnis3.erfolg
+    assert not ergebnis3.warnungen
+
     # Status (Armaturenbrett)
     status = fahrer.status()
     assert "bordcomputer" in status
     assert "tankuhr" in status
     assert "getriebe" in status
-    assert status["bordcomputer"]["gesund"]
+    assert status["bordcomputer"]["gesund"], status["bordcomputer"]
 
-    print(f"[OK] Fahrer Integration")
+    print("[OK] Fahrer Integration")
     print(f"     Fahrt 1: {ergebnis.output}")
     print(f"     Fahrt 2: {ergebnis2.output}")
 
@@ -356,6 +371,19 @@ def test_mixed_provider_routing():
     print(f"[OK] Mixed-Provider Routing (Gang={config.gang.name})")
 
 
+def test_cli_version():
+    """Testet dass clutch --version ohne Fehler beendet und die Version ausgibt."""
+    import subprocess
+    result = subprocess.run(
+        [sys.executable, "-m", "clutch.cli", "--version"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "clutch " in result.stdout
+    print("[OK] CLI --version")
+
+
 if __name__ == "__main__":
     test_streckenanalyse()
     test_getriebe()
@@ -370,4 +398,6 @@ if __name__ == "__main__":
     test_schwarm()
     test_fahrer_integration()
     test_mixed_provider_routing()
-    print("\n=== ALLE 13 TESTS BESTANDEN ===")
+    test_cli_version()
+    print("\n=== ALLE 14 TESTS BESTANDEN ===")
+

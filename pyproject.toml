@@ -6,10 +6,11 @@ build-backend = "setuptools.build_meta"
 # Import-Name bleibt `clutch`; PyPI-Distributionsname ist `clutch-router`,
 # weil `clutch` auf PyPI bereits vergeben ist (altes GAE-Framework).
 name = "clutch-router"
-version = "0.4.0"
+version = "0.6.3"
 description = "Provider-neutral LLM orchestration engine and router (CLI/Web/API) with auto-learning"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [
     {name = "Lukas Geiger"},
@@ -23,10 +24,14 @@ classifiers = [
     "Intended Audience :: Developers",
     "Environment :: Console",
     "Operating System :: OS Independent",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
@@ -45,9 +50,16 @@ web = [
 
 [project.urls]
 Homepage = "https://github.com/ellmos-ai/clutch"
+Documentation = "https://github.com/ellmos-ai/clutch#readme"
 Repository = "https://github.com/ellmos-ai/clutch"
 Issues = "https://github.com/ellmos-ai/clutch/issues"
 Changelog = "https://github.com/ellmos-ai/clutch/blob/master/CHANGELOG.md"
+Security = "https://github.com/ellmos-ai/clutch/blob/master/SECURITY.md"
+"Parent Organization" = "https://github.com/ellmos-ai"
+"Umbrella Ecosystem" = "https://github.com/open-bricks"
+"Third-Party Licenses" = "https://github.com/ellmos-ai/clutch/blob/master/THIRD_PARTY_LICENSES.md"
+"Marketing Log" = "https://github.com/ellmos-ai/clutch/blob/master/MARKETING-LOG.txt"
+"LLM Ready" = "https://github.com/ellmos-ai/clutch/blob/master/llms.txt"
 
 [project.scripts]
 clutch = "clutch.cli:main"
@@ -61,3 +73,15 @@ clutch = ["config/*.json", "locales/*.json", "web/*.html"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+addopts = "-ra -v"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "E501",  # line too long
+    "E402",  # module level import not at top of file
+]
