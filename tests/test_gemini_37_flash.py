@@ -36,13 +36,14 @@ def test_katalog_gemini_37_flash():
 
 
 def test_37_bleibt_bevorzugter_3x_flash_fallback():
-    """Gemini 3.7 Flash steht seit 2026-11-23 hinter Gemini 4 Hydrogen, bleibt
+    """Gemini 3.7 Flash steht seit 2026-12-19 hinter Gemini Helium und Hydrogen, bleibt
     aber weiterhin vor dem aelteren gemini-flash (3.5) geordnet.
     """
     g = Getriebe()
 
-    # Innerhalb der Google-G2-Stufe: Gemini 4 Hydrogen -> 3.7 Flash -> 3.5 Flash.
+    # Innerhalb der Google-G2-Stufe: Helium -> Hydrogen -> 3.7 Flash -> 3.5 Flash.
     google_g2 = [x.name for x in g.filter(provider="google", max_gang=2)]
+    assert google_g2.index("gemini-helium") < google_g2.index("gemini-4-hydrogen")
     assert google_g2.index("gemini-4-hydrogen") < google_g2.index(NEU)
     assert google_g2.index(NEU) < google_g2.index(ALT)
 
@@ -57,11 +58,11 @@ def test_gemini_35_flash_bleibt_als_fallback():
     assert alt.model_id == "gemini-3.5-flash"
     assert alt.gang == 2
 
-    # Fallen Hydrogen und 3.7 aus (Circuit-Breaker), bleibt in G2 weiterhin
+    # Fallen Helium, Hydrogen und 3.7 aus (Circuit-Breaker), bleibt in G2 weiterhin
     # gemini-flash (3.5) als Google-Fallback erreichbar.
     ohne_neuere = [
         x for x in g.filter(provider="google", max_gang=2)
-        if x.name not in {"gemini-4-hydrogen", NEU}
+        if x.name not in {"gemini-helium", "gemini-4-hydrogen", NEU}
     ]
     assert [x.name for x in ohne_neuere] == [ALT]
 
