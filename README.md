@@ -9,18 +9,13 @@
 > Provider-neutral LLM orchestration engine and model router with auto-learning
 
 [![Version 0.6.3](https://img.shields.io/badge/Version-0.6.3-orange.svg)](https://github.com/ellmos-ai/clutch/releases)
-[![CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/ellmos-ai/clutch/actions)
-[![Pytest](https://img.shields.io/badge/Pytest-415%20passed-brightgreen.svg)](https://github.com/ellmos-ai/clutch)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows%20%7C%20macOS-blue.svg)](https://github.com/ellmos-ai/clutch)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Providers](https://img.shields.io/badge/Providers-Anthropic%20%7C%20Gemini%20%7C%20OpenAI%20%7C%20Ollama%20%7C%20Kimi-purple.svg)](https://github.com/ellmos-ai/clutch)
-[![Third-Party Licenses: Audited](https://img.shields.io/badge/Third--Party%20Licenses-Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Marketing Log: Active](https://img.shields.io/badge/Marketing--Log-Active-blue.svg)](MARKETING-LOG.txt)
-[![Security SLA: 48h](https://img.shields.io/badge/Security%20SLA-48h%20Response%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Security: Local-First](https://img.shields.io/badge/Security-Local--First-green.svg)](SECURITY.md)
-[![Privacy: Zero-Egress](https://img.shields.io/badge/Privacy-Zero--Egress-success.svg)](SECURITY.md)
 [![Non-Elevation](https://img.shields.io/badge/Elevation-User--Mode-informational.svg)](SECURITY.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-purple.svg)](https://github.com/open-bricks)
@@ -38,7 +33,7 @@
 1. [Features & Highlights](#1-features)
 2. [Architecture & Metaphor Mapping](#2-architecture)
 3. [Target Personas & Discoverability](#3-target-personas--discoverability)
-4. [Comparative Matrix vs. Alternatives](#4-comparative-matrix-vs-alternatives)
+4. [At a glance](#4-comparative-matrix-vs-alternatives)
 5. [Dual Mermaid Diagrams](#5-dual-mermaid-diagrams)
 6. [Governance & Runtime Invariants](#6-governance--runtime-invariants)
 7. [Road Types & Task Classification](#7-road-types)
@@ -156,36 +151,24 @@ The entire system follows a **car/driving metaphor**:
 - **Pain Point:** SaaS model gateways intercept and log sensitive prompts; unclear licensing or elevated daemon privileges introduce audit liabilities.
 - **How clutch Solves It:** 100% local-first zero-egress architecture with network traffic strictly confined to user-configured endpoints, unprivileged user-mode execution (`RunAsInvoker`), permissive MIT licensing, and transparent SPDX license inventory.
 
-### High-Intent SEO & AI Discoverability Keywords
-To facilitate discoverability across developer directories, package managers, and semantic search engines:
-- `provider-neutral LLM orchestration engine and model router` -- Open-source Python routing library across Anthropic, Gemini, OpenAI, Ollama, and Kimi.
-- `local-first zero-egress LLM budget tracking fuel gauge` -- 4-zone financial budget tracker with shadow token throughput window.
-- `automotive metaphor LLM routing Anthropic Gemini OpenAI Ollama Kimi` -- Intuitive Fahrer, Strecke, Getriebe, Gas/Bremse, Kupplung model dispatch.
-- `persistent circuit breaker quota failover multi-agent system` -- Process-surviving availability blocks preventing quota loops.
-- `adaptive reasoning effort throttle brake model switching` -- Orthogonal reasoning effort levels decoupled from monolithic model selection.
-- `evidence-bearing execution selector model resolution` -- Strict five-stage proof of provider availability without silent model substitution.
-- `unprivileged user-mode LLM router RunAsInvoker MIT license` -- Safe unprivileged user-space operation with 100% permissive software inventory.
-
 ---
 
 <a id="4-comparative-matrix-vs-alternatives"></a>
 <a id="comparative-matrix-vs-alternatives"></a>
-## 4. Comparative Matrix vs. Alternatives
+## 4. At a glance
 
-The following matrix compares `clutch` against existing model routing and gateway paradigms across 10 technical dimensions directly mapped to our governance invariants:
-
-| Technical Dimension | Governance Invariant | clutch | Traditional Single-Provider SDKs | Cloud Model Gateways (LiteLLM / OpenRouter) | Agent Framework Routers (CrewAI / AutoGen) | Ad-Hoc Script & Prompt Routers |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. Multi-Provider Neutrality** | `INV-LOCAL-01` | **Full Hot-Swap (Anthropic, Gemini, OpenAI, Ollama, Kimi)** | None (Single vendor lock-in) | High (Multi-provider API wrapper) | Medium (Framework-specific adapters) | Low (Manual boilerplate per API) |
-| **2. Offline-First & Zero Egress** | `INV-LOCAL-02` | **100% Local (Local disk, zero telemetry)** | High (Direct provider calls) | Low (Centralized cloud telemetry / SaaS) | Low (Often bundles cloud telemetry) | High (Custom code) |
-| **3. Non-Elevation User Mode** | `INV-UNPRIV-03` | **Strict RunAsInvoker (User-mode, no daemon)** | High (User-space library) | Often requires background daemon / Docker | High (User-space library) | High (User-space script) |
-| **4. Persistent Circuit Breakers** | `INV-CIRCUIT-04` | **Persistent `availability.json` (Survives restarts)** | None (Fails directly on 429) | Ephemeral / In-Memory (Lost on restart) | Ephemeral (Lost on workflow exit) | None (Script crashes or loops) |
-| **5. Update-Safe User Overlays** | `INV-OVERLAY-05` | **Persistent `user_overrides.json` & Aliases** | None (Code edits required) | Basic (Config file / DB) | Code configuration | Hardcoded variables |
-| **6. Ranked Dual Fallbacks** | `INV-FALLBACK-06` | **Deterministic Primary + 2 Ranked Alternatives** | None | Basic (Linear retry list) | Partial (Catch-all exception handling) | None (Hard failover) |
-| **7. 4-Zone Budget & Fuel Gauge** | `INV-BUDGET-07` | **Tankuhr (Green/Yellow/Orange/Red + Throughput)** | None (External billing dashboard only) | Basic (Spend limits / balance check) | None (No native financial guardrails) | None (Uncontrolled API spend) |
-| **8. Purpose & Vision Alignment** | `INV-PURPOSE-08` | **Automatic Modality Matching (Vision/Code/Fast)** | Manual | Manual model selection | Partial (Agent role prompts) | None |
-| **9. Transactional Audit Ledger** | `INV-LEDGER-09` | **ACID SQLite Fahrtenbuch & Chat History** | None (Stateless) | Cloud logging dashboard | Ephemeral in-memory | None / Plain text files |
-| **10. Multi-OS Parity & Security SLA** | `INV-SLA-10` | **48h SLA / Multi-OS CI / Zero-Copyleft MIT** | Enterprise vendor terms | Mixed / Closed SaaS terms | Variable open-source | None (Unmaintained scripts) |
+| Technical Dimension | Governance Invariant | clutch |
+|---|:---:|:---:|
+| **1. Multi-Provider Neutrality** | `INV-LOCAL-01` | **Full Hot-Swap (Anthropic, Gemini, OpenAI, Ollama, Kimi)** |
+| **2. Offline-First & Zero Egress** | `INV-LOCAL-02` | **100% Local (Local disk, zero telemetry)** |
+| **3. Non-Elevation User Mode** | `INV-UNPRIV-03` | **Strict RunAsInvoker (User-mode, no daemon)** |
+| **4. Persistent Circuit Breakers** | `INV-CIRCUIT-04` | **Persistent `availability.json` (Survives restarts)** |
+| **5. Update-Safe User Overlays** | `INV-OVERLAY-05` | **Persistent `user_overrides.json` & Aliases** |
+| **6. Ranked Dual Fallbacks** | `INV-FALLBACK-06` | **Deterministic Primary + 2 Ranked Alternatives** |
+| **7. 4-Zone Budget & Fuel Gauge** | `INV-BUDGET-07` | **Tankuhr (Green/Yellow/Orange/Red + Throughput)** |
+| **8. Purpose & Vision Alignment** | `INV-PURPOSE-08` | **Automatic Modality Matching (Vision/Code/Fast)** |
+| **9. Transactional Audit Ledger** | `INV-LEDGER-09` | **ACID SQLite Fahrtenbuch & Chat History** |
+| **10. Multi-OS Parity & Security SLA** | `INV-SLA-10` | **48h SLA / Multi-OS CI / Zero-Copyleft MIT** |
 
 ---
 

@@ -70,7 +70,7 @@ The following tools are utilized exclusively during development, code quality au
 | `INV-BUDGET-07` | Two-Dimensional Telemetry & Budget | Combines financial USD consumption zones (`Tankuhr`) with real-time token throughput tracking. |
 | `INV-PURPOSE-08` | Purpose & Vision Alignment | Vision and multimodal tasks are strictly routed to vision-capable models; code tasks match coding gears. |
 | `INV-LEDGER-09` | Transactional SQLite Audit Ledger | All trips, execution records, chat sessions, and prompt library entries are safely stored in local ACID SQLite databases. |
-| `INV-SLA-10` | Cross-Platform Multi-OS Parity & SLA | Identical behavior across Linux, Windows, and macOS with committed 48h security response SLA. |
+| `INV-SLA-10` | Cross-Platform Multi-OS Parity & SLA | Identical behavior across Linux, Windows, and macOS with targeted 48h security response SLA. |
 
 ---
 
