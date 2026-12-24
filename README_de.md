@@ -9,18 +9,13 @@
 > Provider-neutrale LLM-Orchestrierungsengine und Modell-Router mit automatischem Lernen
 
 [![Version 0.6.3](https://img.shields.io/badge/Version-0.6.3-orange.svg)](https://github.com/ellmos-ai/clutch/releases)
-[![CI](https://img.shields.io/badge/CI-bestanden-brightgreen.svg)](https://github.com/ellmos-ai/clutch/actions)
-[![Pytest](https://img.shields.io/badge/Pytest-415%20bestanden-brightgreen.svg)](https://github.com/ellmos-ai/clutch)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Plattformen](https://img.shields.io/badge/Plattformen-Linux%20%7C%20Windows%20%7C%20macOS-blue.svg)](https://github.com/ellmos-ai/clutch)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green.svg)](LICENSE)
 [![Provider](https://img.shields.io/badge/Provider-Anthropic%20%7C%20Gemini%20%7C%20OpenAI%20%7C%20Ollama%20%7C%20Kimi-purple.svg)](https://github.com/ellmos-ai/clutch)
-[![Drittanbieter-Lizenzen: Geprüft](https://img.shields.io/badge/Drittanbieter--Lizenzen-Gepr%C3%BCft-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Marketing-Log: Aktiv](https://img.shields.io/badge/Marketing--Log-Aktiv-blue.svg)](MARKETING-LOG.txt)
-[![Sicherheits-SLA: 48h](https://img.shields.io/badge/Sicherheits--SLA-48h%20Antwort%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Sicherheit: Local-First](https://img.shields.io/badge/Sicherheit-Local--First-green.svg)](SECURITY.md)
-[![Privatsphäre: Zero-Egress](https://img.shields.io/badge/Privatsph%C3%A4re-Zero--Egress-success.svg)](SECURITY.md)
 [![Non-Elevation](https://img.shields.io/badge/Elevation-User--Mode-informational.svg)](SECURITY.md)
 [![Ökosystem: ellmos-ai](https://img.shields.io/badge/%C3%96kosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Dachorganisation: open-bricks](https://img.shields.io/badge/Dachorganisation-open--bricks-purple.svg)](https://github.com/open-bricks)
@@ -38,7 +33,7 @@
 1. [Funktionen & Highlights](#1-features)
 2. [Architektur & Metaphern-Abbildung](#2-architecture)
 3. [Zielgruppen & Auffindbarkeit](#3-target-personas--discoverability)
-4. [Vergleichsmatrix gegenüber Alternativen](#4-comparative-matrix-vs-alternatives)
+4. [Eigenschaften im Überblick](#4-comparative-matrix-vs-alternatives)
 5. [Duale Mermaid-Diagramme](#5-dual-mermaid-diagrams)
 6. [Governance- & Laufzeit-Invarianten](#6-governance--runtime-invariants)
 7. [Streckentypen & Aufgabenklassifikation](#7-road-types)
@@ -159,37 +154,25 @@ Das gesamte System folgt einer **Auto-/Fahrmetapher**:
 - **Herausforderung:** SaaS-Gateways leiten vertrauliche Prompts über fremde Server; unklare Lizenzen oder administrative Berechtigungen stellen ein Audit-Risiko dar.
 - **Lösung durch clutch:** 100% Local-First-Architektur ohne Telemetrie-Egress (Verbindungen ausschließlich zu konfigurierten Provider-Endpunkten), unprivilegierte Benutzerrechte (`RunAsInvoker`), permissive MIT-Lizenz und transparente SPDX-Lizenzübersicht.
 
-### High-Intent-Suchbegriffe & KI-Auffindbarkeit
-Zur semantischen Erkennung durch Entwicklerverzeichnisse und KI-Suchmaschinen:
-- `provider-neutral LLM orchestration engine and model router` -- Open-Source Python-Routing-Bibliothek für Anthropic, Gemini, OpenAI, Ollama und Kimi.
-- `local-first zero-egress LLM budget tracking fuel gauge` -- 4-Zonen-Budgetkontrolle mit Token-Throughput-Schattenfenster.
-- `automotive metaphor LLM routing Anthropic Gemini OpenAI Ollama Kimi` -- Intuitive Steuerung über Fahrer, Strecke, Getriebe, Gas/Bremse und Kupplung.
-- `persistent circuit breaker quota failover multi-agent system` -- Prozessüberdauernde Sperren zur Vermeidung von Quotenschleifen.
-- `adaptive reasoning effort throttle brake model switching` -- Entkopplung von Denkintensität und Modellwahl.
-- `evidence-bearing execution selector model resolution` -- Fünfstufige Nachweiserbringung ohne unbemerkte Modellsubstitution.
-- `unprivileged user-mode LLM router RunAsInvoker MIT license` -- Sichere Ausführung im unprivilegierten Benutzermodus mit permissiver Software-Inventur.
-
 ---
 
 <a id="4-comparative-matrix-vs-alternatives"></a>
 <a id="comparative-matrix-vs-alternatives"></a>
 <a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## 4. Vergleichsmatrix gegenüber Alternativen
+## 4. Eigenschaften im Überblick
 
-Die folgende Matrix vergleicht `clutch` mit etablierten Routing- und Gateway-Paradigmen anhand von 10 technischen Dimensionen, die direkt auf unsere Governance-Invarianten abgestimmt sind:
-
-| Technische Dimension | Governance-Invariante | clutch | Klassische Einzel-Provider-SDKs | Cloud-Modell-Gateways (LiteLLM / OpenRouter) | Agenten-Framework-Router (CrewAI / AutoGen) | Ad-Hoc Skripte & Prompt-Router |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. Multi-Provider-Neutralität** | `INV-LOCAL-01` | **Vollständiges Hot-Swapping (Anthropic, Gemini, OpenAI, Ollama, Kimi)** | Keine (Vendor-Lock-in) | Hoch (Multi-Provider API-Wrapper) | Mittel (Framework-spezifische Adapter) | Gering (Manueller Aufwand pro API) |
-| **2. Offline-First & Zero Egress** | `INV-LOCAL-02` | **100% Lokal (Lokale Daten, keine Telemetrie)** | Hoch (Direkte API-Aufrufe) | Gering (Zentrale Cloud-Telemetrie / SaaS) | Gering (Oft integrierte Cloud-Telemetrie) | Hoch (Eigener Code) |
-| **3. Unprivilegierte Ausführung** | `INV-UNPRIV-03` | **Strikter RunAsInvoker (User-Mode, kein Daemon)** | Hoch (User-Space-Bibliothek) | Erfordert oft Hintergrund-Dienst / Docker | Hoch (User-Space-Bibliothek) | Hoch (User-Space-Skript) |
-| **4. Persistente Circuit-Breaker** | `INV-CIRCUIT-04` | **Persistente `availability.json` (Überlebt Neustart)** | Keine (Bricht bei 429 direkt ab) | Ephemer / Im Arbeitsspeicher (Nach Neustart verloren) | Ephemer (Mit Workflow-Ende verloren) | Keine (Skript stürzt ab oder schleift) |
-| **5. Update-sichere Benutzer-Overlays** | `INV-OVERLAY-05` | **Persistente `user_overrides.json` & Aliase** | Keine (Code-Anpassung nötig) | Basis (Konfigurationsdatei / DB) | Code-Konfiguration | Hardcodierte Variablen |
-| **6. Zweifache gerankte Fallback-Gänge** | `INV-FALLBACK-06` | **Primärer Gang + 2 gerankte Alternativen** | Keine | Basis (Lineare Wiederholungsliste) | Partiell (Pauschale Fehlerabfangung) | Keine (Harter Abbruch) |
-| **7. 4-Zonen-Budget-Tankuhr** | `INV-BUDGET-07` | **Tankuhr (Grün/Gelb/Orange/Rot + Durchsatz)** | Keine (Nur externes Billing-Dashboard) | Basis (Ausgabenlimits / Guthabenprüfung) | Keine (Keine nativen Budget-Schranken) | Keine (Unkontrollierte API-Kosten) |
-| **8. Zweck- & Vision-Ausrichtung** | `INV-PURPOSE-08` | **Automatische Modalitäts-Zuordnung (Vision/Code)** | Manuell | Manuelle Modellauswahl | Partiell (Rollen-Prompts) | Keine |
-| **9. Transaktionssicheres Audit-Ledger** | `INV-LEDGER-09` | **ACID SQLite Fahrtenbuch & Chat-Historie** | Keine (Zustandslos) | Cloud-Logging-Dashboard | Ephemer im Arbeitsspeicher | Keine / Reine Textdateien |
-| **10. Plattform-Parität & Sicherheits-SLA** | `INV-SLA-10` | **48h SLA / Multi-OS CI / Zero-Copyleft MIT** | Enterprise-Vertragsbedingungen | Gemischte / Proprietäre Bedingungen | Unterschiedlich je Open-Source-Projekt | Keine (Ungepflegte Skripte) |
+| Technische Dimension | Governance-Invariante | clutch |
+|---|:---:|:---:|
+| **1. Multi-Provider-Neutralität** | `INV-LOCAL-01` | **Vollständiges Hot-Swapping (Anthropic, Gemini, OpenAI, Ollama, Kimi)** |
+| **2. Offline-First & Zero Egress** | `INV-LOCAL-02` | **100% Lokal (Lokale Daten, keine Telemetrie)** |
+| **3. Unprivilegierte Ausführung** | `INV-UNPRIV-03` | **Strikter RunAsInvoker (User-Mode, kein Daemon)** |
+| **4. Persistente Circuit-Breaker** | `INV-CIRCUIT-04` | **Persistente `availability.json` (Überlebt Neustart)** |
+| **5. Update-sichere Benutzer-Overlays** | `INV-OVERLAY-05` | **Persistente `user_overrides.json` & Aliase** |
+| **6. Zweifache gerankte Fallback-Gänge** | `INV-FALLBACK-06` | **Primärer Gang + 2 gerankte Alternativen** |
+| **7. 4-Zonen-Budget-Tankuhr** | `INV-BUDGET-07` | **Tankuhr (Grün/Gelb/Orange/Rot + Durchsatz)** |
+| **8. Zweck- & Vision-Ausrichtung** | `INV-PURPOSE-08` | **Automatische Modalitäts-Zuordnung (Vision/Code)** |
+| **9. Transaktionssicheres Audit-Ledger** | `INV-LEDGER-09` | **ACID SQLite Fahrtenbuch & Chat-Historie** |
+| **10. Plattform-Parität & Sicherheits-SLA** | `INV-SLA-10` | **48h SLA / Multi-OS CI / Zero-Copyleft MIT** |
 
 ---
 
