@@ -11,6 +11,7 @@ Provider-Katalogvertrag, ohne zwischenzeitliche Modell-, CI- oder
 Multi-Host-Änderungen zu überschreiben.
 
 ### Added
+- Das Modulmanifest nennt die sechs vorhandenen README-Sprachen und verweist für die installierte Hilfe auf die englische und deutsche Anleitung sowie das Änderungsprotokoll.
 - Öffentliche, JSON-fähige Auflösung für Runner, `self`, Familien, exakte
   Registrynamen und Modell-IDs samt Aliasnormalisierung und stabilem
   Registry-Fingerprint; `clutch resolve` stellt denselben Vertrag per CLI bereit.
