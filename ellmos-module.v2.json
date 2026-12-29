@@ -6,6 +6,12 @@
   "kind": "router",
   "status": "active",
   "visibility": "public",
+  "languages": ["de", "en", "es", "ja", "ru", "zh-Hans"],
+  "docs": {
+    "readme": "README.md",
+    "doc_de": "README_de.md",
+    "changelog": "CHANGELOG.md"
+  },
   "provides": [
     "routing.default",
     "routing.model",
