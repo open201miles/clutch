@@ -56,7 +56,7 @@ Falls Private Vulnerability Reporting im Repository noch nicht aktiviert ist, ko
 | `INV-BUDGET-07` | Zweidimensionale Telemetrie & Budget | Verbindet finanzielle Dollar-Verbrauchszonen (`Tankuhr`) mit Echtzeit-Token-Durchsatzüberwachung. |
 | `INV-PURPOSE-08` | Zweck- & Vision-Ausrichtung | Bild- und multimodale Aufgaben werden strikt an vision-fähige Modelle geleitet; Code-Aufgaben an Coding-Gänge. |
 | `INV-LEDGER-09` | Transaktionssicheres SQLite-Audit-Ledger | Fahrtenbuch, Sitzungsverläufe und Prompts werden sicher in lokalen SQLite-Datenbanken mit ACID-Garantie persistiert. |
-| `INV-SLA-10` | Plattformübergreifende Multi-OS-Parität & SLA | Identisches Verhalten unter Linux, Windows und macOS mit 48-Stunden-Sicherheits-Reaktions-SLA. |
+| `INV-SLA-10` | Plattformübergreifende Multi-OS-Parität & SLA | Identisches Verhalten unter Linux, Windows und macOS mit angestrebter Reaktion auf Sicherheitsmeldungen innerhalb von 48 Stunden. |
 
 ---
 

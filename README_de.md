@@ -172,7 +172,7 @@ Das gesamte System folgt einer **Auto-/Fahrmetapher**:
 | **7. 4-Zonen-Budget-Tankuhr** | `INV-BUDGET-07` | **Tankuhr (Grün/Gelb/Orange/Rot + Durchsatz)** |
 | **8. Zweck- & Vision-Ausrichtung** | `INV-PURPOSE-08` | **Automatische Modalitäts-Zuordnung (Vision/Code)** |
 | **9. Transaktionssicheres Audit-Ledger** | `INV-LEDGER-09` | **ACID SQLite Fahrtenbuch & Chat-Historie** |
-| **10. Plattform-Parität & Sicherheits-SLA** | `INV-SLA-10` | **48h SLA / Multi-OS CI / Zero-Copyleft MIT** |
+| **10. Plattform-Parität & Sicherheits-SLA** | `INV-SLA-10` | **48-Stunden-Ziel für Sicherheitsmeldungen / Multi-OS CI / Zero-Copyleft MIT** |
 
 ---
 

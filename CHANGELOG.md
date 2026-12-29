@@ -31,6 +31,14 @@ Multi-Host-Änderungen zu überschreiben.
   - **Auffindbarkeitskontext & Maschinenindex (`llms.txt`)**: Audit-Links, Persona-Definitionen und hochpräzise Suchphrasen hinzugefügt.
   - **Automatisierte Vertragstests (`tests/test_metadata.py`)**: Neue Kontrakttests für 18-Punkte Navigationsparität, Personas, Vergleichsmatrix, Lizenz-Audit und Marketing-Log-Aktualität.
 
+### Changed
+- Kontaktadresse in `SECURITY.md` und `CODE_OF_CONDUCT.md` vereinheitlicht; Reaktionszeiten sind
+  durchgängig als Ziel formuliert, nicht als Zusage (#40).
+
+### Removed
+- Die Pflichtprüfung mit signierter Freigabe (`.github/review-gate/`, Workflow
+  `review-gate.yml`) entfällt. Pflicht für `master` sind jetzt die Tests unter Linux und Windows.
+
 ### Compatibility
 - `resolve_execution_selector()` behält die in 0.6.0 veröffentlichte
   JSON-/Dict-Rückgabe. Das unveröffentlichte `getriebe=`-Schlüsselwort aus PR #4
