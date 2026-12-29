@@ -69,13 +69,21 @@ def test_security_and_ecosystem_sections():
     assert "agent-ops-stack" in readme_en and "convergence-reconciler" in readme_en, "Missing partner tools"
 
 
+# Pull requests run on Linux and Windows, the main branch additionally on macOS.
+CI_OS_MATRIX = (
+    "os: ${{ fromJSON(github.event_name == 'pull_request' "
+    "&& '[\"ubuntu-latest\",\"windows-latest\"]' "
+    "|| '[\"ubuntu-latest\",\"windows-latest\",\"macos-latest\"]') }}"
+)
+
+
 def test_github_actions_workflow_ci_matrix_and_lint():
     """Verify that GitHub Actions CI workflow tests across Python 3.10-3.13 and includes ruff linting."""
     ci_file = REPO_ROOT / ".github" / "workflows" / "ci.yml"
     assert ci_file.is_file(), "CI workflow .github/workflows/ci.yml missing"
     ci_text = ci_file.read_text(encoding="utf-8")
 
-    assert 'os: [ubuntu-latest, windows-latest, macos-latest]' in ci_text, "CI matrix must cover multi-OS"
+    assert CI_OS_MATRIX in ci_text, "CI matrix must cover multi-OS"
     assert 'python-version: ["3.10", "3.11", "3.12", "3.13"]' in ci_text, "CI matrix must cover Python 3.10 through 3.13"
     assert "ruff check ." in ci_text, "CI workflow must include automated ruff check linting step"
     assert "cancel-in-progress: true" in ci_text, "CI workflow must include concurrency cancel-in-progress"
@@ -199,7 +207,7 @@ def test_ci_workflow_hardening():
     assert "cancel-in-progress: true" in ci_text, "CI missing concurrency cancel-in-progress"
     assert "python -m compileall -q clutch tests" in ci_text, "CI missing python bytecode compilation gate"
     assert "python -m pytest -ra -v" in ci_text, "CI missing pytest -ra -v execution"
-    assert "os: [ubuntu-latest, windows-latest, macos-latest]" in ci_text, "CI missing multi-OS runner matrix"
+    assert CI_OS_MATRIX in ci_text, "CI missing multi-OS runner matrix"
 
 
 def test_changelog_release_entry():
