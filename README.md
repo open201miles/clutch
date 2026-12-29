@@ -168,7 +168,7 @@ The entire system follows a **car/driving metaphor**:
 | **7. 4-Zone Budget & Fuel Gauge** | `INV-BUDGET-07` | **Tankuhr (Green/Yellow/Orange/Red + Throughput)** |
 | **8. Purpose & Vision Alignment** | `INV-PURPOSE-08` | **Automatic Modality Matching (Vision/Code/Fast)** |
 | **9. Transactional Audit Ledger** | `INV-LEDGER-09` | **ACID SQLite Fahrtenbuch & Chat History** |
-| **10. Multi-OS Parity & Security SLA** | `INV-SLA-10` | **48h SLA / Multi-OS CI / Zero-Copyleft MIT** |
+| **10. Multi-OS Parity & Security SLA** | `INV-SLA-10` | **48h security response target / Multi-OS CI / Zero-Copyleft MIT** |
 
 ---
 
