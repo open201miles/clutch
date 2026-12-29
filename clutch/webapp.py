@@ -211,6 +211,9 @@ def create_app(
             session_id = daten.get("session_id") or None
             hat_bild = bool(daten.get("hat_bild", False))
             model_choice = daten.get("model") or daten.get("model_override") or None
+            if model_choice is not None:
+                # Vor dem Anlegen prüfen, sonst bleibt eine Session mit falschem Modell liegen.
+                rt.fahrer.loese_modell(model_choice)
 
             # Neue Session anlegen, wenn keine angegeben
             if not session_id:

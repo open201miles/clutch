@@ -342,6 +342,51 @@ def test_cli_positional_prompt_with_model(capsys):
         assert out == "Antwort von GLM"
 
 
+@pytest.mark.parametrize("argv", [
+    ["--model", "ollama-glm-5.3", "run", "Hallo"],
+    ["--model=ollama-glm-5.3", "run", "Hallo"],
+    ["run", "Hallo", "--model=ollama-glm-5.3"],
+    ["--model=ollama-glm-5.3", "Hallo"],
+    ["Hallo", "--model", "ollama-glm-5.3"],
+])
+def test_cli_model_is_never_lost(argv, capsys):
+    with patch("clutch.motorblock.Motor.ist_verfuegbar", return_value=True), \
+         patch("clutch.motorblock.OllamaMotor.ist_verfuegbar", return_value=True), \
+         patch("clutch.motorblock.MotorBlock.ausfuehren") as mock_ausfuehren:
+        mock_ausfuehren.return_value = MotorErgebnis(
+            text="ok", erfolg=True, model_id="glm-5.3:cloud", provider="ollama",
+        )
+        assert cli.main([*argv, "--json"]) == 0
+        assert json.loads(capsys.readouterr().out)["gang"] == "ollama-glm-5.3"
+
+
+@pytest.mark.parametrize("argv", [
+    ["--model", "gibt-es-nicht", "run", "Hallo"],
+    ["--model", "gibt-es-nicht", "route", "Hallo"],
+    ["--model", "gibt-es-nicht", "chat"],
+    ["--model=gibt-es-nicht", "Hallo"],
+    ["--model", "", "Hallo"],
+    ["Hallo", "--model="],
+    ["Hallo", "--model"],
+    ["run", "Hallo", "--model", ""],
+    ["route", "Hallo", "--model", ""],
+    ["chat", "--model", ""],
+])
+def test_cli_bad_model_never_falls_back_to_auto(argv, capsys):
+    with patch("clutch.motorblock.MotorBlock.ausfuehren") as mock_ausfuehren:
+        assert cli.main(argv) != 0
+        mock_ausfuehren.assert_not_called()
+    assert capsys.readouterr().err.strip()
+
+
+def test_cli_global_db_and_json_reach_the_subcommand(tmp_path):
+    args = cli._build_top_parser().parse_args(["--db", str(tmp_path / "x.db"), "--json", "route", "Hallo"])
+    assert args.db == str(tmp_path / "x.db")
+    assert args.json is True
+    args = cli._build_top_parser().parse_args(["route", "Hallo"])
+    assert (args.db, args.json, args.model) == (None, False, None)
+
+
 def test_cli_chat_unknown_model_fails_closed(capsys):
     rc = cli.main(["chat", "--model", "unbekanntes-modell-xyz"])
     assert rc == 1
@@ -399,3 +444,9 @@ def test_webapp_chat_with_model():
         bad_response = client.post("/api/chat", json={"text": "Hi", "model": "ungueltiges-modell"})
         assert bad_response.status_code == 400
         assert "Unbekanntes Modell" in bad_response.json()["detail"]
+
+        # A bad model leaves no session behind, also when it is no string
+        with patch.object(rt, "neue_session") as neue_session:
+            for bad in ("ungueltiges-modell", ["ollama-glm-5.3"]):
+                assert client.post("/api/chat", json={"text": "Hi", "model": bad}).status_code == 400
+            neue_session.assert_not_called()

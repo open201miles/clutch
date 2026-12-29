@@ -450,7 +450,7 @@ def _one_shot(prompt: str, db_path: Optional[str], als_json: bool, model: Option
         fahrer = _fahrer_erstellen(db_path)
         block = MotorBlock()
 
-        if model:
+        if model is not None:
             # Explizite Modellwahl: exakter Treffer, fail-closed
             try:
                 gang = fahrer.loese_modell(model)
@@ -645,7 +645,7 @@ def _cmd_chat(args: argparse.Namespace) -> int:
     als_json = args.json
     model = getattr(args, "model", None)
 
-    if model:
+    if model is not None:
         fahrer = _fahrer_erstellen(db_path)
         try:
             gang = fahrer.loese_modell(model)
@@ -805,7 +805,7 @@ def _build_subparser(subparsers: argparse._SubParsersAction) -> None:  # noqa: S
     p_run.add_argument("prompt", help="Der Prompt")
     p_run.add_argument("--json", action="store_true", help="JSON-Ausgabe")
     p_run.add_argument("--db", metavar="PFAD", default=None)
-    p_run.add_argument("--model", metavar="MODELL", default=None, help="Bestimmtes Modell explizit wählen")
+    p_run.add_argument("--model", metavar="MODELL", default=None, help="Bestimmtes Modell explizit wählen (Familienname wie claude: stärkstes, meist teuerstes Modell)")
 
     # --- chat ---
     p_chat = subparsers.add_parser(
@@ -814,7 +814,7 @@ def _build_subparser(subparsers: argparse._SubParsersAction) -> None:  # noqa: S
     )
     p_chat.add_argument("--json", action="store_true", help="JSON-Ausgabe je Antwort")
     p_chat.add_argument("--db", metavar="PFAD", default=None)
-    p_chat.add_argument("--model", metavar="MODELL", default=None, help="Bestimmtes Modell explizit wählen")
+    p_chat.add_argument("--model", metavar="MODELL", default=None, help="Bestimmtes Modell explizit wählen (Familienname wie claude: stärkstes, meist teuerstes Modell)")
 
     # --- serve ---
     p_serve = subparsers.add_parser(
@@ -914,10 +914,16 @@ def _build_top_parser() -> argparse.ArgumentParser:
         "--model",
         metavar="MODELL",
         default=None,
-        help="Bestimmtes Modell explizit wählen",
+        help="Bestimmtes Modell explizit wählen (Familienname wie claude: stärkstes, meist teuerstes Modell)",
     )
     subparsers = parser.add_subparsers(dest="subcommand")
     _build_subparser(subparsers)
+    # Vor dem Unterbefehl gesetzte Optionen gelten auch dort: Ein Vorgabewert im
+    # Unterparser würde `clutch --model X run ...` sonst still überschreiben.
+    for sub in subparsers.choices.values():
+        for action in sub._actions:
+            if action.dest in {"db", "json", "model"} and not action.required:
+                action.default = argparse.SUPPRESS
     return parser
 
 
@@ -958,36 +964,31 @@ def main(argv: list[str] | None = None) -> int:
 
     if first_positional is not None and first_positional not in _SUBCOMMANDS:
         # Direkter Prompt-Modus: alles nicht-Flag als Prompt zusammensetzen
-        flags: list[str] = []
         prompt_parts: list[str] = []
         i = 0
-        db_val: Optional[str] = None
+        werte: dict[str, str] = {}
         als_json = False
-        lang_val: Optional[str] = None
-        model_val: Optional[str] = None
         while i < len(argv):
             tok = argv[i]
             if tok == "--json":
                 als_json = True
-            elif tok == "--db" and i + 1 < len(argv):
-                db_val = argv[i + 1]
-                i += 1
-            elif tok == "--lang" and i + 1 < len(argv):
-                lang_val = argv[i + 1]
-                i += 1
-            elif tok == "--model" and i + 1 < len(argv):
-                model_val = argv[i + 1]
-                i += 1
-            elif tok.startswith("-"):
-                flags.append(tok)
-            else:
+            elif tok.partition("=")[0] in _value_flags:
+                name, gleich, wert = tok.partition("=")
+                if not gleich:
+                    i += 1
+                    if i >= len(argv):
+                        print(f"{name}: Wert fehlt", file=sys.stderr)
+                        return 2
+                    wert = argv[i]
+                werte[name] = wert
+            elif not tok.startswith("-"):
                 prompt_parts.append(tok)
             i += 1
-        if lang_val:
-            set_lang(lang_val)
+        if werte.get("--lang"):
+            set_lang(werte["--lang"])
         prompt = " ".join(prompt_parts)
         if prompt:
-            return _one_shot(prompt, db_val, als_json, model=model_val)
+            return _one_shot(prompt, werte.get("--db"), als_json, model=werte.get("--model"))
         # Kein Prompt -> Hilfe zeigen
         _build_top_parser().print_help()
         return 0

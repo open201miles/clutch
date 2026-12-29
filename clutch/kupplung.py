@@ -172,7 +172,7 @@ class Kupplung:
                 "kein verfügbarer Gang: das Budgetlimit erlaubt keinen LLM-Einsatz"
             )
 
-        if model_override:
+        if model_override is not None:
             # Explizite Modellwahl: exakter Treffer, fail-closed, kein stilles Ersetzen/Exploration
             gang = self.getriebe.loese_modell(model_override)
             if gang.name in blockiert:
