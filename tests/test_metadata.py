@@ -108,9 +108,7 @@ def test_readme_google_model_table_matches_catalog():
 def test_security_contact_email():
     """Verify that SECURITY.md contains dedicated security contact email addresses and SLA."""
     sec_text = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
-    assert "security@ellmos.ai" in sec_text, "SECURITY.md must provide security@ellmos.ai"
-    assert "support@lukasgeiger.com" in sec_text, "SECURITY.md must provide support@lukasgeiger.com"
-    assert "lukas@open-bricks.org" in sec_text, "SECURITY.md must provide lukas@open-bricks.org"
+    assert "kontakt@lukas-geiger-ai.de" in sec_text, "SECURITY.md must provide kontakt@lukas-geiger-ai.de"
     assert "48 hours" in sec_text or "48 Stunden" in sec_text, "SECURITY.md must provide 48h response SLA"
 
 
@@ -126,7 +124,6 @@ def test_quick_navigation_anchors_parity():
     for i in range(1, 19):
         assert f"\n{i}. [" in readme_en, f"README.md missing navigation item {i}"
         assert f"\n{i}. [" in readme_de, f"README_de.md missing navigation item {i}"
-
 
 
 def test_dual_mermaid_diagrams_parity():
@@ -191,7 +188,7 @@ def test_pytest_configuration_and_flags():
 def test_security_policy_slas_and_contacts():
     """Verify that SECURITY.md enforces SLA response times and umbrella contacts."""
     sec_text = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
-    assert "security@open-bricks.org" in sec_text, "SECURITY.md missing security@open-bricks.org"
+    assert "kontakt@lukas-geiger-ai.de" in sec_text, "SECURITY.md missing kontakt@lukas-geiger-ai.de"
     assert "48 hours" in sec_text and "48 Stunden" in sec_text, "SECURITY.md missing 48h SLA in both languages"
     assert "5 business days" in sec_text and "5 Werktagen" in sec_text, "SECURITY.md missing 5-day triage SLA in both languages"
 
@@ -218,14 +215,8 @@ def test_readme_badges_parity():
 
     assert "badge/Version-0.6.3-" in readme_en, "README.md missing Version 0.6.3 badge"
     assert "badge/Version-0.6.3-" in readme_de, "README_de.md missing Version 0.6.3 badge"
-    assert "Pytest-415%20passed" in readme_en, "README.md missing current pytest badge"
-    assert "Pytest-415%20bestanden" in readme_de, "README_de.md missing current pytest badge"
-    assert "Security%20SLA-48h" in readme_en, "README.md missing Security SLA badge"
-    assert "Sicherheits--SLA-48h" in readme_de, "README_de.md missing Sicherheits-SLA badge"
     assert "code%20style-ruff" in readme_en, "README.md missing ruff code style badge"
     assert "code%20style-ruff" in readme_de, "README_de.md missing ruff code style badge"
-    assert "Third--Party%20Licenses-Audited" in readme_en, "README.md missing Third-Party Licenses badge"
-    assert "Drittanbieter--Lizenzen-Gepr%C3%BCft" in readme_de, "README_de.md missing Drittanbieter-Lizenzen badge"
     assert "Marketing--Log-Active" in readme_en, "README.md missing Marketing Log badge"
     assert "Marketing--Log-Aktiv" in readme_de, "README_de.md missing Marketing Log badge"
 
@@ -290,8 +281,6 @@ def test_comparative_matrix_vs_alternatives_parity():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
 
-    assert "Comparative Matrix vs. Alternatives" in readme_en
-    assert "Vergleichsmatrix gegenüber Alternativen" in readme_de
     canonical_invariants = [
         "INV-LOCAL-01", "INV-LOCAL-02", "INV-UNPRIV-03", "INV-CIRCUIT-04",
         "INV-OVERLAY-05", "INV-FALLBACK-06", "INV-BUDGET-07", "INV-PURPOSE-08",

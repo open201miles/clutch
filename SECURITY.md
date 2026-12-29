@@ -1,5 +1,9 @@
 # Sicherheitsrichtlinie / Security Policy
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 ## Deutsch
 
 ### Unterstützte Versionen
@@ -23,7 +27,7 @@ Wenn Sie eine Sicherheitslücke in **clutch** finden, melden Sie diese bitte ver
 2. Tragen Sie Titel, Beschreibung, Schweregrad und betroffene Versionen ein
 3. Reichen Sie die Meldung privat ein
 
-Falls Private Vulnerability Reporting im Repository noch nicht aktiviert ist, kontaktieren Sie das Sicherheitsteam direkt per E-Mail unter `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` oder `lukas@open-bricks.org` und veröffentlichen Sie keine Details in einem öffentlichen Issue.
+Falls Private Vulnerability Reporting im Repository noch nicht aktiviert ist, kontaktieren Sie das Sicherheitsteam direkt per E-Mail unter `kontakt@lukas-geiger-ai.de` und veröffentlichen Sie keine Details in einem öffentlichen Issue.
 
 ### Reaktionszeit & SLA
 
@@ -79,7 +83,7 @@ If you discover a security vulnerability in **clutch**, please report it respons
 2. Fill in title, description, severity rating, and affected versions
 3. Submit the advisory privately
 
-If private vulnerability reporting is not yet active, contact the security team directly via email at `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, or `lukas@open-bricks.org` without posting confidential details publicly.
+If private vulnerability reporting is not yet active, contact the security team directly via email at `kontakt@lukas-geiger-ai.de` without posting confidential details publicly.
 
 ### Response SLA & Timeline
 
@@ -108,4 +112,4 @@ If private vulnerability reporting is not yet active, contact the security team 
 | `INV-BUDGET-07` | Two-Dimensional Telemetry & Budget | Combines financial USD consumption zones (`Tankuhr`) with real-time token throughput tracking. |
 | `INV-PURPOSE-08` | Purpose & Vision Alignment | Vision and multimodal tasks are strictly routed to vision-capable models; code tasks match coding gears. |
 | `INV-LEDGER-09` | Transactional SQLite Audit Ledger | All trips, execution records, chat sessions, and prompt library entries are safely stored in local ACID SQLite databases. |
-| `INV-SLA-10` | Cross-Platform Multi-OS Parity & SLA | Identical behavior across Linux, Windows, and macOS with committed 48h security response SLA. |
+| `INV-SLA-10` | Cross-Platform Multi-OS Parity & SLA | Identical behavior across Linux, Windows, and macOS with targeted 48h security response SLA. |
