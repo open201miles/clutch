@@ -765,7 +765,7 @@ def _build_subparser(subparsers: argparse._SubParsersAction) -> None:  # noqa: S
     p_cost.add_argument("--tool-fees-usd", type=float, default=0.0)
     p_cost.add_argument(
         "--service-tier",
-        choices=["default", "standard", "auto", "fast", "priority"],
+        choices=["default", "standard", "auto", "flex", "fast", "priority"],
         default="default",
     )
     p_cost.add_argument(

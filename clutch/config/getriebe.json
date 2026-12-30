@@ -113,7 +113,7 @@
       "leistung": "hoch",
       "kosten_input_1k": 0.002,
       "kosten_output_1k": 0.012,
-      "_doc": "Aelterer offizieller Pro-Preview-API-Weg; einziger G4-Google-Gang; gemini-4-argon fehlt bewusst, Google leitet es seit 2026-12-15 auf Carbon um (bleibt fuer Rueckwaertskompatibilitaet und Overrides erhalten). Preise gelten fuer Prompts bis 200k Token, darueber gelten hoehere Raten.",
+      "_doc": "Aelterer offizieller Pro-Preview-API-Weg; einziger G4-Google-Gang, bleibt fuer Rueckwaertskompatibilitaet und Overrides erhalten. Preise gelten fuer Prompts bis 200k Token, darueber gelten hoehere Raten. gemini-4-argon fehlt bewusst, Google leitet es seit 2026-12-15 auf Carbon um.",
       "staerken": ["reasoning", "grosse_kontexte", "multimodal", "agentisch", "coding"],
       "schwaechen": ["preview_lifecycle", "hoehere_preise_ueber_200k"],
       "max_context": 1048576,
