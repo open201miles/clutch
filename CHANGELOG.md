@@ -10,8 +10,14 @@ T-20260822-230246761 ergänzt den aktuellen 0.6.3-Stand um einen
 Provider-Katalogvertrag, ohne zwischenzeitliche Modell-, CI- oder
 Multi-Host-Änderungen zu überschreiben.
 
+### Fixed
+
+- Die direkte Gemini-API erfasst gemeldete Cache-, Tool- und Reasoning-Tokens für die Kostenberechnung. Der Gemini-4-Katalog verwendet die Standard- und Cache-Preise vom 1. Dezember 2026.
+
 ### Added
 - Das Modulmanifest nennt die sechs vorhandenen README-Sprachen und verweist für die installierte Hilfe auf die englische und deutsche Anleitung sowie das Änderungsprotokoll.
+- **Gemini Helium ersetzt Gemini 4 Hydrogen (`2026-12-19`)**: Neuer direkter Google-API-Gang `gemini-helium` (G2, Modellkennung ohne „4“, Standardpreis 1,50/7,50 USD je 1 Mio. Token, Cache 0,075 USD laut offizieller Google-Doku) und `agy`-Gang `agy-gemini-helium` (live aus `agy 1.6.1`); beide stehen bewusst vor `gemini-4-hydrogen` bzw. `agy-gemini-4-hydrogen`, die als abgelöste Fallbacks erhalten bleiben. `gemini-4-argon` fehlt bewusst: Google hat es abgekündigt und leitet es seit 2026-12-15 auf `gemini-4-carbon` um.
+- **Google Gemini-4-Modellfamilie (`2026-11-23`)**: Neue direkte Google-API-Gänge `gemini-4-carbon` (G5), `gemini-4-neon` (G5) und `gemini-4-hydrogen` (G2, neuer bevorzugter schneller Google-Gang vor `gemini-3.7-flash` und `gemini-flash`) sowie die live über `agy 1.5.14` verifizierten `agy`-Gänge `agy-gemini-4-carbon`, `agy-gemini-4-neon` und `agy-gemini-4-hydrogen` im Getriebe (`clutch/config/getriebe.json`) ergänzt. Bestehende `3.x`-Gänge (`gemini-pro`, `gemini-3.7-flash`, `gemini-flash`, `agy-gemini-3.x`) bleiben rückwärtskompatibel als Fallbacks erhalten.
 - Öffentliche, JSON-fähige Auflösung für Runner, `self`, Familien, exakte
   Registrynamen und Modell-IDs samt Aliasnormalisierung und stabilem
   Registry-Fingerprint; `clutch resolve` stellt denselben Vertrag per CLI bereit.
