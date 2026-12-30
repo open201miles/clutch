@@ -39,6 +39,8 @@ Multi-Host-Änderungen zu überschreiben.
   - **Automatisierte Vertragstests (`tests/test_metadata.py`)**: Neue Kontrakttests für 18-Punkte Navigationsparität, Personas, Vergleichsmatrix, Lizenz-Audit und Marketing-Log-Aktualität.
 
 ### Changed
+- Der Selektor `agy` ohne Modellangabe wählt jetzt `agy-gemini-4-carbon` statt `agy-claude-opus-4.6`.
+- `clutch cost --service-tier flex` rechnet mit dem Flex-Tarif der Modelle, die ihn führen.
 - Kontaktadresse in `SECURITY.md` und `CODE_OF_CONDUCT.md` vereinheitlicht; Reaktionszeiten sind
   durchgängig als Ziel formuliert, nicht als Zusage (#40).
 

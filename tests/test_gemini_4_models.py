@@ -1,5 +1,6 @@
 """Tests fuer die Google-Gemini-4-Modellfamilie (Direct API & agy) im Getriebe."""
 
+import json
 import sys
 from datetime import date
 from types import SimpleNamespace
@@ -195,3 +196,13 @@ def test_gemini_motor_preserves_reported_token_usage(monkeypatch, usage, expecte
         result.reasoning_tokens,
         result.usage_status,
     ) == expected
+
+
+def test_cli_cost_knows_the_flex_tier(capsys):
+    from clutch import cli
+
+    args = ["cost", "--input", "1000000", "--json", "--service-tier", "flex", "--model"]
+    assert cli.main([*args, "gemini-helium"]) == 0
+    assert json.loads(capsys.readouterr().out)["total_usd"] == 0.75
+    # Ohne Flex-Tarif gibt es einen Fehler statt eines falschen Preises.
+    assert cli.main([*args, "claude-sonnet"]) != 0
